@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+:root {
+  --background: rgb(32, 33, 33);
+  --foreground: rgb(255, 255, 255);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-terminal: var(--font-terminal-loader);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #0a0a0a;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-terminal), monospace;
+}
+html{
+  overflow: hidden;
+}
+:root {
+  --nw-red: #ff3b3b;
+  --nw-dim: #7a1f1f;
+  --nw-bg: #1c1b1b;
+}
+
+body {
+  background: var(--nw-bg);
+  color: #e8d5d5;
+}
+
+/* scanlines over the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.4) 3px
+  );
+}
+
+/* red glow on text */
+.glow {
+  color: var(--nw-red);
+  text-shadow: 0 0 6px rgba(255, 59, 59, 0.7), 0 0 18px rgba(255, 59, 59, 0.3);
+}
+
+/* panel with cut corners and a red border */
+.nw-panel {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  background: rgba(255, 59, 59, 0.04);
+  border: 1px solid var(--nw-dim);
+  clip-path: polygon(
+    0 0, calc(100% - 16px) 0, 100% 16px,
+    100% 100%, 16px 100%, 0 calc(100% - 16px)
+  );
+}
+
+/* blinking block cursor */
+.nw-cursor::after {
+  content: "█";
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* subtle flicker for headings */
+.flicker { animation: flicker 4s infinite; }
+@keyframes flicker {
+  0%, 92%, 100% { opacity: 1; }
+  93% { opacity: 0.6; }
+  95% { opacity: 1; }
+  97% { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker, .nw-cursor::after { animation: none; }
+}
