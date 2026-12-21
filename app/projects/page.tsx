@@ -5,7 +5,7 @@ import Terminal from "../resources/terminal";
 
 const projects = [
   { title: "BYT", description: "An offline first scoring application for the outdoor game Cornhole. Priortizes touch-based gestures to use.", techstack: "React.js, C#, .NET, Entity Framework", link: "https://github.com/benvonn/Backyard-Tally", demo: false, clip: "" },
-  { title: "Relic", description: "Still in planning, but recreation of git to better understand it, and to understand scalable architecture", techstack: "C++", link: "", demo: false, clip: "" }
+  { title: "Relic", description: "Relic is a git clone made with my homelab and learning/practicing Rust in mind. I was aiming to have version control even without github, so it will push and store into my servers. A recreation of git to better understand it, and to understand scalable architecture", techstack: "Rust", link: "", demo: false, clip: "" }
 ];
 
 export default function Projects() {

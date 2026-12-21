@@ -10,7 +10,7 @@ const links = [
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen font-mono text-gray-300">
+    <div className="relative min-h-screen text-gray-300">
       <div className="fixed bottom-0 right-0 -z-10 pointer-events-none opacity-70">
         <AsciiLion />
       </div>

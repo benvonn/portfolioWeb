@@ -10,8 +10,7 @@ const routes: Record<string, string> = {
 };
 
 const boot: React.ReactNode[] = [
-  "> CONNECTING TO NETWATCH NODE...",
-  "> ACCESS LEVEL: GUEST",
+  "> CONNECTING TO NETWATCH NODE...ACCESS LEVEL: GUEST",
   "> TYPE 'help' FOR COMMANDS",
 ];
 
